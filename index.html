@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>크리툴(Creatool) — 글자수·해시태그·캐러셀 분할·이미지 압축·원고료 계산 무료 작업대</title>
+  <meta name="description" content="크리툴(Creatool)은 블로그·인스타·프리랜서를 위한 무료 올인원 작업대입니다. 이모지까지 정확한 글자수 세기, 인스타 줄바꿈 변환, 해시태그 정리, 대가성 문구, 캐러셀 분할, 이미지 압축·WebP 변환, 원고료 3.3%·8.8% 계산, 부가세·견적 계산을 100% 브라우저에서 처리합니다." data-config-description>
+  <meta name="keywords" content="글자수 세기, 이모지 글자수, 인스타 줄바꿈, 해시태그 정리, 대가성 문구, 공정위 표시, 인스타 캐러셀 분할, 파노라마 분할, 이미지 압축, WebP 변환, EXIF 제거, 원고료 계산, 3.3% 계산기, 8.8% 기타소득, 부가세 계산기, 견적 계산, 크리툴, Creatool">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="크리툴 Creatool">
+  <meta name="theme-color" content="#2f5bff">
+  <link rel="canonical" href="https://jiguland.github.io/creatool/" data-path="/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f5bff'/%3E%3Cpath d='M32 12v40M16 22l32 20M48 22L16 42' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="og-image.png">
+
+  <!-- Open Graph / 트위터 카드 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="크리툴 Creatool">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="크리툴(Creatool) — 블로거·인스타·프리랜서 올인원 작업대">
+  <meta property="og:description" content="글자수·해시태그·캐러셀 분할·이미지 압축·원고료 세금 계산까지, 로그인 없이 무료로 100% 브라우저에서. 서버 업로드 0바이트.">
+  <meta property="og:url" content="https://jiguland.github.io/creatool/" data-path="/">
+  <meta property="og:image" content="https://jiguland.github.io/creatool/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="크리툴 — 블로거·인스타 창작자·프리랜서를 위한 올인원 작업대">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="크리툴(Creatool) — 블로거·인스타·프리랜서 올인원 작업대">
+  <meta name="twitter:description" content="글자수·해시태그·캐러셀 분할·이미지 압축·원고료 세금 계산까지, 로그인 없이 무료로 100% 브라우저에서.">
+  <meta name="twitter:image" content="https://jiguland.github.io/creatool/og-image.png">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.config.js" defer></script>
+  <script src="app.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "크리툴 (Creatool)",
+    "url": "https://jiguland.github.io/creatool/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (웹 브라우저)",
+    "inLanguage": "ko-KR",
+    "description": "블로그·인스타 창작자·프리랜서를 위한 무료 올인원 웹 작업대. 글자수 세기, 인스타 줄바꿈 변환, 해시태그 정리, 대가성 문구, 캐러셀 분할, 이미지 압축·변환, 원고료 세금 계산, 부가세·견적 계산.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+</head>
+<body data-title-tail="글자수·해시태그·캐러셀 분할·이미지 압축·원고료 계산 무료 작업대">
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="크리툴 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4.9 8l14.2 8M19.1 8 4.9 16"/></svg>
+        </span>
+        <span class="brand-text"><strong data-brand>크리툴</strong><span class="brand-en" data-brand-en>Creatool</span></span>
+      </a>
+      <nav class="header-links" aria-label="사이트 안내">
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="tabbar" role="tablist" aria-label="크리툴 도구 선택">
+    <div class="tabbar-inner">
+      <button type="button" class="tab-btn" role="tab" id="tab-counter" aria-controls="panel-counter" aria-selected="true" data-tab="counter">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><span>글자수·SNS</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false" tabindex="-1" data-tab="vault">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h15M4 15h15"/></svg><span>해시태그·문구</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-carousel" aria-controls="panel-carousel" aria-selected="false" tabindex="-1" data-tab="carousel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2.5"/><path d="M4 15.5V6a2 2 0 0 1 2-2h9.5"/></svg><span>캐러셀 분할</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-compress" aria-controls="panel-compress" aria-selected="false" tabindex="-1" data-tab="compress">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></svg><span>이미지 압축</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="false" tabindex="-1" data-tab="tax">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5 12 16l3.5-7.5M8 11.5h8M8 14.5h8"/></svg><span>원고료 세금</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-vat" aria-controls="panel-vat" aria-selected="false" tabindex="-1" data-tab="vat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8.2h6M9 12h6M9 15.8h3.5"/></svg><span>부가세·견적</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main" class="site-main">
+    <section class="intro">
+      <h1>블로거·인스타·프리랜서의 <em>올인원 작업대</em></h1>
+      <p class="intro-desc">글자수 세기부터 해시태그 정리, 캐러셀 분할, 이미지 압축, 원고료·부가세 계산까지 — 로그인 없이 무료, 내 파일은 어디에도 올라가지 않아요.</p>
+      <ul class="trust-chips" aria-label="크리툴 특징">
+        <li>🔒 서버 전송 0바이트 · 브라우저 안에서만 처리</li>
+        <li>⚡ 설치·회원가입 없음</li>
+        <li>💾 초안·프리셋 자동 저장</li>
+      </ul>
+    </section>
+
+    <!-- [광고 자리 1 · 상단] AdSense 승인 후 이 주석 자리에 광고 단위 <ins class="adsbygoogle"> 를 넣으세요. (지금은 광고 코드 없음) -->
+
+    <!-- ============================================================ -->
+    <!-- 1. 글자수 · SNS 변환 -->
+    <!-- ============================================================ -->
+    <section class="panel" id="panel-counter" role="tabpanel" aria-labelledby="tab-counter" tabindex="0">
+      <header class="panel-head">
+        <h2>글자수 세기 · SNS 변환</h2>
+        <p class="panel-desc">이모지는 실제로 보이는 대로 <strong>1자</strong>(Intl.Segmenter 문자소 기준), 바이트는 <strong>EUC-KR·UTF-8</strong>을 동시에. 인스타 줄바꿈 유지용 숨은 문자 변환까지 한 번에.</p>
+      </header>
+
+      <div class="grid-2 counter-layout">
+        <div class="card editor-card">
+          <div class="card-head">
+            <label class="card-title" for="counter-input">글 입력</label>
+            <span class="save-indicator" id="counter-save" aria-live="polite">초안 자동 저장 켜짐</span>
+          </div>
+          <textarea id="counter-input" class="text-area" rows="11" spellcheck="false" placeholder="여기에 글을 붙여넣거나 입력하세요.&#10;입력하는 즉시 초안이 이 브라우저에 자동 저장돼요."></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="counter-copy">전체 복사</button>
+            <button type="button" class="btn btn-ghost" id="counter-clear">지우기</button>
+          </div>
+          <p class="hint">초안은 이 기기의 브라우저 저장소(localStorage)에만 저장되며, 어디에도 전송되지 않아요.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">실시간 글자수</h3>
+          <div class="stat-grid">
+            <div class="stat stat-main">
+              <span class="stat-label">글자수 (공백 포함)</span>
+              <strong id="stat-chars">0</strong>
+              <span class="stat-sub">Intl.Segmenter 기준 · 이모지 1개 = 1자</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">공백·줄바꿈 제외</span>
+              <strong id="stat-nospace">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">줄 수 / 줄바꿈</span>
+              <strong id="stat-lines">0 / 0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">EUC-KR (2바이트 기준)</span>
+              <strong id="stat-euckr">0 B</strong>
+              <span class="stat-sub">한글 2B · 영문/숫자/공백 1B · 줄바꿈 2B</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">UTF-8</span>
+              <strong id="stat-utf8">0 B</strong>
+              <span class="stat-sub">한글 3B · 이모지 4B</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">JS .length (참고)</span>
+              <strong id="stat-jslen">0</strong>
+              <span class="stat-sub">일부 글자수 도구는 이 값으로 세서 이모지 오차가 나요</span>
+            </div>
+          </div>
+          <div class="callout callout-warn" id="emoji-warning" hidden></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">플랫폼별 글자수 한도</h3>
+        <p class="hint">공백 포함 · 이모지 1개 = 1자 기준이에요. (X는 한글 2자 가중치를 적용하지 않은 단순 글자수)</p>
+        <ul class="limit-list" id="limit-list"></ul>
+        <div class="custom-target">
+          <label for="custom-limit">직접 입력 목표 글자수 <span class="hint-inline">(카카오톡 상태메시지·자소서·브런치 등)</span></label>
+          <div class="input-suffix"><input type="number" id="custom-limit" min="1" max="100000" step="1" value="1000" inputmode="numeric"><span>자</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">인스타 줄바꿈 유지 변환</h3>
+        <p class="hint">인스타그램은 빈 줄을 자동으로 지워요. 빈 줄에 <strong>보이지 않는 채움 문자</strong>를 넣어 줄 간격을 그대로 유지합니다.</p>
+        <div class="option-grid">
+          <fieldset class="seg-control">
+            <legend>채움 문자</legend>
+            <label><input type="radio" name="insta-filler" value="2800" checked><span>점자 빈칸 <code>U+2800</code></span></label>
+            <label><input type="radio" name="insta-filler" value="3164"><span>한글 채움 <code>U+3164</code></span></label>
+          </fieldset>
+          <fieldset class="seg-control">
+            <legend>넣는 방식</legend>
+            <label><input type="radio" name="insta-mode" value="blank" checked><span>빈 줄만 채우기 (권장)</span></label>
+            <label><input type="radio" name="insta-mode" value="all"><span>모든 줄 앞에 넣기</span></label>
+          </fieldset>
+        </div>
+        <div class="converted-preview" id="insta-output" aria-live="polite" aria-label="인스타 줄바꿈 변환 결과"></div>
+        <div class="callout callout-warn" id="insta-hidden-warning" hidden></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="insta-copy">변환 결과 복사</button>
+        </div>
+      </div>
+
+      <div class="card note-card">
+        <h3 class="card-title">왜 이모지가 2자로 세어질까요?</h3>
+        <p>대부분의 ‘글자수 세기’ 사이트는 자바스크립트 문자열의 <code>.length</code>로 글자수를 세요. 그런데 자바스크립트는 이모지 1개를 내부적으로 2~11개의 코드로 쪼개서 세기 때문에, 예를 들어 <code>👨‍👩‍👧‍👦</code>는 <code>.length</code>에서 11자가 돼요. 사람인 등 일부 채용 사이트의 어수선한 카운터도 같은 이유로 오차가 납니다.</p>
+        <p>크리툴은 브라우저 표준 <code>Intl.Segmenter</code>(문자소 단위)로 글자를 나눠 <strong>눈에 보이는 글자 그대로 1자 = 1개</strong>로 세고, 참고용 <code>.length</code> 값도 함께 보여 줘요.</p>
+        <p>바이트는 <strong>EUC-KR</strong>(한글 2B · 영문 1B · 줄바꿈 2B, 오래된 블로그·DB 기준)과 <strong>UTF-8</strong>(한글 3B · 이모지 4B)을 동시에 표시합니다. EUC-KR에 없는 이모지·특수문자는 대체문자(?) 1바이트로 셉니다.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. 해시태그 · 문구 보관함 -->
+    <!-- ============================================================ -->
+    <section class="panel" id="panel-vault" role="tabpanel" aria-labelledby="tab-vault" tabindex="0" hidden>
+      <header class="panel-head">
+        <h2>해시태그 · 문구 보관함</h2>
+        <p class="panel-desc">해시태그는 <strong>중복 제거 · 정렬 · 30개 체크</strong>까지 한 번에 정리하고, 공정위·체험단·쿠팡 파트너스 대가성 문구와 <strong>단골 묶음·프리셋</strong>을 이 브라우저에 저장해 두고 원클릭으로 복사하세요.</p>
+      </header>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">해시태그 정리기</h3>
+          <label class="sr-only" for="tag-input">해시태그 입력</label>
+          <textarea id="tag-input" class="text-area" rows="6" spellcheck="false" placeholder="#여행 #맛집 처럼 입력하세요. 공백·쉼표·줄바꿈으로 구분되고, # 없이 써도 자동으로 #을 붙여요."></textarea>
+          <div class="field-row">
+            <label for="tag-sort">정렬</label>
+            <select id="tag-sort" class="select">
+              <option value="input">입력한 순서</option>
+              <option value="alpha">가나다순</option>
+              <option value="short">짧은 순</option>
+              <option value="long">긴 순</option>
+            </select>
+          </div>
+          <p class="summary-line" id="tag-summary">해시태그를 입력하면 여기에 정리 결과가 나와요.</p>
+          <div class="chip-wrap" id="tag-output" aria-live="polite"></div>
+          <p class="status-line" id="tag-status"></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="tag-copy">정리 결과 복사</button>
+          </div>
+          <div class="save-row">
+            <label class="sr-only" for="tag-group-name">해시태그 묶음 이름</label>
+            <input type="text" id="tag-group-name" class="input" maxlength="30" placeholder="묶음 이름 (예: 여행 기본)">
+            <button type="button" class="btn btn-soft" id="tag-group-save">단골 묶음으로 저장</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">내 해시태그 묶음 <span class="count-badge" id="tag-groups-count">0</span></h3>
+          <ul class="preset-list" id="tag-groups-list"></ul>
+          <p class="empty-state" id="tag-groups-empty">아직 저장한 묶음이 없어요. 자주 쓰는 해시태그를 정리한 뒤 이름을 붙여 저장해 보세요. (이 브라우저에만 저장)</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">대가성 표시 기본 문구</h3>
+        <p class="hint">공정위 추천·보증 심사지침과 각 플랫폼 정책에 맞춘 기본 템플릿이에요. <code>○○</code> 부분을 업체·제품 이름으로 바꿔 쓰세요. 복사 버튼을 누르면 바로 클립보드로 들어가요.</p>
+        <ul class="phrase-list" id="phrase-default-list"></ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">내 문구 프리셋 <span class="count-badge" id="phrase-user-count">0</span></h3>
+        <p class="hint">자주 쓰는 대가성 문구·고정 멘트를 직접 추가해 이 브라우저에 저장해 두세요. (서버 전송 없음)</p>
+        <div class="phrase-form">
+          <label class="sr-only" for="phrase-label">프리셋 이름</label>
+          <input type="text" id="phrase-label" class="input" maxlength="30" placeholder="이름 (예: 협찬 원고료 2월)">
+          <label class="sr-only" for="phrase-text">프리셋 문구</label>
+          <textarea id="phrase-text" class="text-area" rows="3" maxlength="500" placeholder="문구를 입력하세요. 예) 이 글은 ○○의 원고료를 받아 작성했습니다."></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="phrase-add">프리셋 추가</button>
+          </div>
+        </div>
+        <ul class="preset-list" id="phrase-user-list"></ul>
+        <p class="empty-state" id="phrase-user-empty">아직 추가한 프리셋이 없어요.</p>
+      </div>
+
+      <div class="card note-card">
+        <h3 class="card-title">대가성 문구, 어디에 넣어야 할까요?</h3>
+        <p>공정거래위원회 「추천·보증 심사지침」과 「표시·광고 심사지침」에 따라 경제적 이해관계(제품 제공, 원고료, 수수료 등)는 소비자가 <strong>광고임을 바로 알 수 있는 위치(본문 첫 부분·제목·첫 줄)</strong>에 분명하게 표시해야 해요. 해시태그 맨 끝에만 넣거나 인스타그램의 ‘유료 파트너십’ 라벨만 붙이는 것으로는 부족할 수 있습니다.</p>
+        <p>쿠팡 파트너스는 공식 문구인 <em>“이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받고 있습니다.”</em>를 본문에 넣어야 해요.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. 인스타 캐러셀 분할 -->
+    <!-- ============================================================ -->
+    <section class="panel" id="panel-carousel" role="tabpanel" aria-labelledby="tab-carousel" tabindex="0" hidden>
+      <header class="panel-head">
+        <h2>인스타 캐러셀 분할</h2>
+        <p class="panel-desc">가로로 긴 이미지·파노라마 한 장을 <strong>4:5 · 1:1 · 3:4</strong> 슬라이드(2~10장)로 나눠 연결 미리보기, 개별 저장, <strong>번호 매긴 ZIP</strong>으로 한 번에 저장하세요. 이미지는 브라우저 밖으로 나가지 않아요.</p>
+      </header>
+
+      <div class="dropzone" id="carousel-drop">
+        <input type="file" id="carousel-file" class="visually-hidden-input" accept="image/*">
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></svg>
+        </div>
+        <p class="dropzone-title">분할할 이미지를 여기로 끌어다 놓거나</p>
+        <button type="button" class="btn btn-primary" id="carousel-pick">이미지 선택</button>
+        <p class="dropzone-hint">PNG · JPG · WebP 지원 · 가로로 긴 파노라마·세로로 긴 이미지 모두 가능</p>
+        <p class="dropzone-info" id="carousel-fileinfo"></p>
+      </div>
+
+      <div class="grid-2 carousel-layout">
+        <div class="card">
+          <h3 class="card-title">분할 설정</h3>
+
+          <fieldset class="field-group">
+            <legend>슬라이드 비율</legend>
+            <div class="radio-cards">
+              <label><input type="radio" name="carousel-ratio" value="4:5" checked><span><strong>4:5</strong><small>1080×1350 · 인스타 기본</small></span></label>
+              <label><input type="radio" name="carousel-ratio" value="1:1"><span><strong>1:1</strong><small>1080×1080 · 정사각</small></span></label>
+              <label><input type="radio" name="carousel-ratio" value="3:4"><span><strong>3:4</strong><small>1080×1440 · 세로형</small></span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <label for="carousel-direction">분할 방향</label>
+            <select id="carousel-direction" class="select">
+              <option value="auto">자동 (가로로 길면 좌→우)</option>
+              <option value="horizontal">가로 분할 (좌 → 우)</option>
+              <option value="vertical">세로 분할 (위 → 아래)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="carousel-count">슬라이드 장 수 <strong id="carousel-count-val">3장</strong></label>
+            <input type="range" id="carousel-count" min="2" max="10" step="1" value="3">
+            <button type="button" class="btn btn-soft btn-small" id="carousel-fit-btn">비율에 딱 맞는 장 수 계산</button>
+          </div>
+
+          <fieldset class="field-group">
+            <legend>맞춤 방식</legend>
+            <div class="seg-control seg-inline">
+              <label><input type="radio" name="carousel-fit" value="cover" checked><span>꽉 채우기 (가장자리 크롭)</span></label>
+              <label><input type="radio" name="carousel-fit" value="contain"><span>단색 여백 (전체 보이게)</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-group" id="carousel-bg-row">
+            <span class="field-label">여백·배경색</span>
+            <div class="swatch-row">
+              <label class="swatch"><input type="radio" name="carousel-bg" value="#ffffff" checked><span style="background:#ffffff"></span><em>흰색</em></label>
+              <label class="swatch"><input type="radio" name="carousel-bg" value="#000000"><span style="background:#000000"></span><em>검정</em></label>
+              <label class="swatch"><input type="radio" name="carousel-bg" value="custom"><span class="swatch-custom"></span><em>직접</em></label>
+              <input type="color" id="carousel-bg-custom" value="#f4efe6" aria-label="직접 배경색 선택">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label for="carousel-format">파일 형식</label>
+            <select id="carousel-format" class="select">
+              <option value="png" selected>PNG (무손실)</option>
+              <option value="jpg">JPG (용량 절약)</option>
+              <option value="webp">WebP (용량 절약)</option>
+            </select>
+          </div>
+
+          <div class="field-group" id="carousel-quality-wrap" hidden>
+            <label for="carousel-quality">품질 <strong id="carousel-quality-val">90%</strong></label>
+            <input type="range" id="carousel-quality" min="50" max="100" step="1" value="90">
+          </div>
+
+          <div class="field-row">
+            <label for="carousel-prefix">파일 이름 접두어</label>
+            <input type="text" id="carousel-prefix" class="input" value="carousel" maxlength="30" spellcheck="false">
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-block" id="carousel-zip">ZIP으로 전체 저장</button>
+            <button type="button" class="btn btn-ghost" id="carousel-clear">이미지 빼기</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">연결 미리보기</h3>
+            <span class="hint-inline" id="carousel-meta">이미지를 올리면 슬라이드가 여기에 보여요</span>
+          </div>
+          <div class="slide-strip" id="carousel-strip"></div>
+          <p class="empty-state" id="carousel-strip-empty">아직 이미지가 없어요. 위에 이미지를 올리면 슬라이드가 이어지는 모습을 미리 볼 수 있어요.</p>
+          <p class="hint">슬라이드마다 <strong>저장</strong> 버튼으로 개별 저장하거나, <strong>ZIP으로 전체 저장</strong>을 누르면 <code>접두어_01.png</code>처럼 업로드 순서 번호가 붙은 파일로 묶여요.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>아이폰 HEIC 사진은요?</strong> 브라우저가 HEIC를 열지 못해요. 아이폰 <em>설정 → 카메라 → 포맷 → 높은 호환성</em>으로 바꾸거나, 사진 앱에서 JPG로 변환해 올려 주세요. (HEIC 파일을 올리면 자동으로 안내해 드려요)
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. 이미지 압축 · 변환 -->
+    <!-- ============================================================ -->
+    <section class="panel" id="panel-compress" role="tabpanel" aria-labelledby="tab-compress" tabindex="0" hidden>
+      <header class="panel-head">
+        <h2>이미지 압축 · 변환</h2>
+        <p class="panel-desc">여러 장을 한 번에 <strong>WebP · JPG · PNG</strong>로 바꾸고, 품질·긴 변 크기를 조절해 용량을 줄이세요. 브라우저 Canvas로 다시 그려 저장하기 때문에 <strong>EXIF·GPS 위치 정보가 자동으로 제거</strong>됩니다.</p>
+      </header>
+
+      <div class="dropzone" id="compress-drop">
+        <input type="file" id="compress-file" class="visually-hidden-input" accept="image/*" multiple>
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        </div>
+        <p class="dropzone-title">압축할 이미지를 여러 장 끌어다 놓거나</p>
+        <button type="button" class="btn btn-primary" id="compress-pick">이미지 선택 (여러 장 가능)</button>
+        <p class="dropzone-hint">JPG · PNG · WebP · GIF(첫 프레임) · HEIC 불가</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">변환 설정</h3>
+        <div class="option-grid option-grid-3">
+          <fieldset class="seg-control">
+            <legend>출력 형식</legend>
+            <label><input type="radio" name="compress-format" value="webp" checked><span>WebP</span></label>
+            <label><input type="radio" name="compress-format" value="jpg"><span>JPG</span></label>
+            <label><input type="radio" name="compress-format" value="png"><span>PNG</span></label>
+          </fieldset>
+
+          <div class="field-group" id="compress-quality-wrap">
+            <label for="compress-quality">품질 <strong id="compress-quality-val">80%</strong></label>
+            <input type="range" id="compress-quality" min="40" max="100" step="1" value="80">
+            <span class="hint-inline" id="compress-quality-hint">숫자가 낮을수록 용량이 줄어요</span>
+          </div>
+
+          <div class="field-row field-row-stack">
+            <label for="compress-max">최대 긴 변 (리사이즈)</label>
+            <select id="compress-max" class="select">
+              <option value="1080">1080px (인스타·블로그 최적)</option>
+              <option value="1200">1200px</option>
+              <option value="0" selected>원본 크기 유지</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">변환 결과 <span class="count-badge" id="compress-count">0</span></h3>
+          <span class="summary-line" id="compress-summary">아직 변환한 이미지가 없어요.</span>
+        </div>
+        <ul class="img-list" id="compress-list"></ul>
+        <p class="empty-state" id="compress-empty">위에 이미지를 올리면 여기에 전/후 용량이 표시돼요.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="compress-zip">전체 ZIP 저장</button>
+          <button type="button" class="btn btn-ghost" id="compress-clear">목록 비우기</button>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>EXIF·GPS 자동 제거:</strong> 사진 원본 파일에는 촬영 기기·시간·위치(GPS) 정보가 들어 있을 수 있어요. 크리툴은 이미지를 캔버스에 다시 그려 새 파일로 저장하므로, 그런 메타데이터가 결과물에 남지 않습니다. (원본 파일은 그대로 남아요) · PNG는 무손실 형식이라 품질 슬라이더가 적용되지 않아요.
+      </div>
+    </section>
+
+    <!-- [광고 자리 2 · 중단] AdSense 승인 후 이 주석 자리에 광고 단위를 넣으세요. -->
+
+    <!-- ============================================================ -->
+    <!-- 5. 원고료 · 3.3% · 8.8% 계산기 -->
+    <!-- ============================================================ -->
+    <section class="panel" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" tabindex="0" hidden>
+      <header class="panel-head">
+        <h2>원고료 · 3.3% · 8.8% 계산기</h2>
+        <p class="panel-desc">사업소득 <strong>3.3%</strong>(소득세 3% + 지방소득세 0.3%)와 기타소득 <strong>8.8%</strong>(필요경비 60% 차감 후 20% + 지방세 10%)를 양방향으로 즉시 계산하고, 이번 달 <strong>정산 리스트</strong>에 쌓아 CSV로 내보내세요.</p>
+      </header>
+
+      <div class="grid-2 tax-layout">
+        <div class="card">
+          <h3 class="card-title">원천징수 계산</h3>
+
+          <fieldset class="seg-control seg-inline">
+            <legend>소득 구분</legend>
+            <label><input type="radio" name="tax-type" value="business" checked><span>사업소득 3.3%</span></label>
+            <label><input type="radio" name="tax-type" value="other"><span>기타소득 8.8%</span></label>
+          </fieldset>
+
+          <fieldset class="seg-control seg-inline">
+            <legend>계산 방향</legend>
+            <label><input type="radio" name="tax-direction" value="toNet" checked><span>세전 → 실수령</span></label>
+            <label><input type="radio" name="tax-direction" value="toGross"><span>실수령 → 세전 역산</span></label>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="tax-amount" id="tax-amount-label">세전 지급액 (원)</label>
+            <input type="text" id="tax-amount" class="input input-amount" inputmode="numeric" autocomplete="off" placeholder="0">
+            <div class="quick-amounts" aria-label="금액 빠른 입력">
+              <button type="button" class="chip-btn" data-amount="100000">10만</button>
+              <button type="button" class="chip-btn" data-amount="300000">30만</button>
+              <button type="button" class="chip-btn" data-amount="500000">50만</button>
+              <button type="button" class="chip-btn" data-amount="1000000">100만</button>
+            </div>
+          </div>
+
+          <p class="hint" id="tax-mode-hint">지급받는 금액을 넣으면 소득세·지방소득세를 떼고 실제로 받는 금액을 계산해요.</p>
+        </div>
+
+        <div class="card result-card">
+          <h3 class="card-title">계산 결과</h3>
+          <div id="tax-result" aria-live="polite"></div>
+          <div class="add-row">
+            <label class="sr-only" for="tax-title">정산 내용</label>
+            <input type="text" id="tax-title" class="input" maxlength="60" placeholder="거래처·내용 (예: ○○ 브랜드 협찬 원고)">
+            <label class="sr-only" for="tax-date">날짜</label>
+            <input type="date" id="tax-date" class="input input-date">
+            <button type="button" class="btn btn-primary" id="tax-add">＋ 내 정산 리스트에 추가</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head settle-head">
+          <h3 class="card-title">내 정산 리스트 <span class="hint-inline">· 이 브라우저에만 저장</span></h3>
+          <div class="month-nav" aria-label="월 이동">
+            <button type="button" class="btn btn-mini" id="settle-prev" aria-label="이전 달">◀</button>
+            <strong id="settle-month-label">2026년 12월</strong>
+            <button type="button" class="btn btn-mini" id="settle-next" aria-label="다음 달">▶</button>
+            <button type="button" class="btn btn-mini" id="settle-today">이번 달</button>
+          </div>
+        </div>
+        <ul class="settle-list" id="settle-list"></ul>
+        <p class="empty-state" id="settle-empty">이 달에 기록한 정산이 없어요. 위 계산기에서 [내 정산 리스트에 추가]를 눌러 보세요.</p>
+        <div class="settle-totals" id="settle-totals"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-soft" id="settle-csv">이번 달 CSV 내보내기</button>
+        </div>
+      </div>
+
+      <div class="card guide-box" id="tax-guide-box">
+        <!-- [크몽 상품 링크 자리] 추후 상세 가이드·템플릿(크몽 등)을 이 영역에 연결하세요. 지금은 외부 링크 없음. -->
+        <span class="guide-badge">준비 중</span>
+        <h3 class="card-title">연간 종합소득세 · 절세 정리 가이드</h3>
+        <p>원천징수는 지급할 때 떼는 세금일 뿐, 최종 세금은 <strong>매년 5월 종합소득세 신고</strong>로 정리해요. 크리툴은 앞으로 아래 내용을 담은 상세 가이드·템플릿을 준비하고 있어요.</p>
+        <ul class="guide-list">
+          <li>3.3%로 뗀 사업소득과 8.8% 기타소득, 종합과세 시 어떻게 합쳐지는지</li>
+          <li>블로그·유튜브·프리랜서가 챙길 수 있는 필요경비(장비·구독료·교통비) 정리표</li>
+          <li>월별 정산 내역 → 5월 신고용 장부로 옮기는 방법</li>
+        </ul>
+        <p class="hint">상세 가이드·템플릿 링크는 준비가 끝나면 이 자리에 연결됩니다. (지금은 외부 결제·이동 링크가 없어요)</p>
+      </div>
+
+      <div class="card note-card">
+        <h3 class="card-title">계산 기준 · 꼭 읽어 주세요</h3>
+        <ul class="guide-list">
+          <li><strong>사업소득 3.3%</strong>: 소득세 3% + 지방소득세(소득세의 10%) 0.3%. 세액은 <strong>10원 미만 절사</strong>.</li>
+          <li><strong>기타소득 8.8%</strong>: 지급액의 60%를 필요경비로 빼고(과세표준 = 지급액 × 40%), 기타소득금액에 20% 소득세 + 그 10% 지방소득세. 역시 10원 미만 절사.</li>
+          <li><strong>과세최저한</strong>: 건별 기타소득금액이 <strong>5만 원 이하</strong>(= 지급액 12만 5,000원 이하)이면 소득세를 떼지 않아요. (소득세법 제84조)</li>
+          <li>원천징수세액이 1,000원 미만이면 ‘소액부징수’로 떼지 않을 수 있어요. (사업소득 중 계속·반복적 인적용역은 제외)</li>
+          <li>이 계산기는 참고용이에요. 실제 세금은 소득 유형·다른 소득 합산·경비에 따라 달라질 수 있으니 신고 전 세무 전문가와 확인하세요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 6. 부가세 · 견적 계산기 -->
+    <!-- ============================================================ -->
+    <section class="panel" id="panel-vat" role="tabpanel" aria-labelledby="tab-vat" tabindex="0" hidden>
+      <header class="panel-head">
+        <h2>부가세 · 견적 계산기</h2>
+        <p class="panel-desc"><strong>공급가액 ↔ 부가세 ↔ 합계</strong> 양방향 계산, <strong>일반과세자 vs 간이과세자</strong> 연간 비교, 클라이언트에게 보낼 <strong>견적 안내 문구</strong> 원클릭 복사까지.</p>
+      </header>
+
+      <div class="card">
+        <h3 class="card-title">부가세 양방향 계산 (VAT 10%)</h3>
+        <p class="hint">아무 칸에나 입력하면 나머지 두 칸이 자동으로 계산돼요. 합계에서 역산할 때는 공급가액을 원 단위로 반올림해요.</p>
+        <div class="vat-inputs">
+          <label class="vat-field" for="vat-supply">
+            <span>공급가액 <small>(VAT 제외)</small></span>
+            <div class="input-suffix"><input type="text" id="vat-supply" class="input input-amount" inputmode="numeric" autocomplete="off" placeholder="0"><span>원</span></div>
+          </label>
+          <span class="vat-op" aria-hidden="true">＋</span>
+          <label class="vat-field" for="vat-tax">
+            <span>부가세 <small>(10%)</small></span>
+            <div class="input-suffix"><input type="text" id="vat-tax" class="input input-amount" inputmode="numeric" autocomplete="off" placeholder="0"><span>원</span></div>
+          </label>
+          <span class="vat-op" aria-hidden="true">＝</span>
+          <label class="vat-field" for="vat-total">
+            <span>합계 <small>(VAT 포함)</small></span>
+            <div class="input-suffix"><input type="text" id="vat-total" class="input input-amount" inputmode="numeric" autocomplete="off" placeholder="0"><span>원</span></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">일반과세자 vs 간이과세자 연간 비교</h3>
+        <p class="hint">2026년 기준 · 간이과세 대상은 직전 연도 공급대가 <strong>1억 400만 원 미만</strong>, 납부의무 면제는 <strong>4,800만 원 미만</strong>이에요. (부동산임대업·과세유흥장소는 4,800만 원 미만)</p>
+        <div class="compare-inputs">
+          <div class="field-group">
+            <label for="vat-sales">연 매출 (공급대가 · VAT 포함)</label>
+            <div class="input-suffix"><input type="text" id="vat-sales" class="input input-amount" inputmode="numeric" autocomplete="off" value="30,000,000"><span>원</span></div>
+          </div>
+          <div class="field-group">
+            <label for="vat-purchase">연 매입 (세금계산서 수취 · 공급대가 · VAT 포함)</label>
+            <div class="input-suffix"><input type="text" id="vat-purchase" class="input input-amount" inputmode="numeric" autocomplete="off" value="5,000,000"><span>원</span></div>
+          </div>
+          <div class="field-group">
+            <label for="vat-industry">업종 부가가치율</label>
+            <select id="vat-industry" class="select">
+              <option value="15">15% · 소매업·음식점업·재생용 재료수집 및 판매업</option>
+              <option value="20">20% · 제조업·농업·임업·어업·소화물 전문 운송업</option>
+              <option value="25">25% · 숙박업</option>
+              <option value="30" selected>30% · 건설업·운수·창고업·정보통신업·그 밖의 서비스업</option>
+              <option value="40">40% · 금융·보험·전문·과학 및 기술서비스업·사업지원·임대·부동산 관련</option>
+            </select>
+          </div>
+        </div>
+        <div id="vat-compare" aria-live="polite"></div>
+        <p class="hint">※ 일반과세자는 매출세액 − 매입세액(전액 공제). 간이과세자는 매출 공급대가 × 부가가치율 × 10% − 매입 공급대가 × 0.5%(세금계산서 수취분)로 계산해요. 거래처가 세금계산서를 요구하거나 매입이 많으면 일반과세가 유리할 수 있어요.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">클라이언트 전송용 견적 안내 문구</h3>
+        <p class="hint">위 ‘부가세 양방향 계산’의 금액이 자동으로 들어가요. 이름·작업 내용을 넣고 복사해 메일·카톡으로 보내세요.</p>
+        <div class="quote-inputs">
+          <div class="field-group">
+            <label for="quote-client">클라이언트명 <small>(선택)</small></label>
+            <input type="text" id="quote-client" class="input" maxlength="40" placeholder="예: ○○ 브랜드 담당자님">
+          </div>
+          <div class="field-group">
+            <label for="quote-work">작업 내용</label>
+            <input type="text" id="quote-work" class="input" maxlength="60" value="블로그 원고 작성">
+          </div>
+          <div class="field-group">
+            <label for="quote-valid">견적 유효기간</label>
+            <input type="text" id="quote-valid" class="input" maxlength="20" value="7일">
+          </div>
+        </div>
+        <label class="sr-only" for="quote-text">견적 안내 문구</label>
+        <textarea id="quote-text" class="text-area quote-text" rows="11" spellcheck="false"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="quote-copy">견적 안내 문구 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- [광고 자리 3 · 하단] AdSense 승인 후 이 주석 자리에 광고 단위를 넣으세요. -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-small" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4.9 8l14.2 8M19.1 8 4.9 16"/></svg>
+        </span>
+        <div>
+          <strong><span data-brand>크리툴</span> <span class="brand-en" data-brand-en>Creatool</span></strong>
+          <p>모든 도구는 브라우저 안에서만 동작해요. 입력한 글·이미지·계산 기록은 서버로 전송되지 않습니다.</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="사이트 정보">
+        <a href="about.html">서비스 소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+      <p class="footer-copy">© <span data-year>2026</span> <span data-brand>크리툴</span>(<span data-brand-en>Creatool</span>). 세금 계산 결과는 참고용이며, 실제 신고·납부는 세무 전문가와 확인하세요.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

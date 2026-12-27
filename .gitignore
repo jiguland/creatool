@@ -1,0 +1,14 @@
+# GitHub Pages 배포에 필요 없는 로컬 전용 파일
+tests/
+node_modules/
+package.json
+package-lock.json
+__pycache__/
+*.pyc
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
