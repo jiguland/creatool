@@ -12,9 +12,9 @@
   --surface: #ffffff;
   --surface-2: #faf8f4;
   /* 따뜻한 잉크 */
-  --ink: #241e1a;
-  --ink-2: #4b443f;
-  --muted: #80786f;
+  --ink: #1b1613;
+  --ink-2: #3a332e;
+  --muted: #5d554d;
   --line: #eae4da;
   --line-strong: #d8d0c4;
   /* 포인트 보라 */
@@ -49,8 +49,8 @@
     --surface: #1e1a26;
     --surface-2: #25202f;
     --ink: #f1edf6;
-    --ink-2: #c9c2d4;
-    --muted: #9a92a8;
+    --ink-2: #d6d0e2;
+    --muted: #b4acc3;
     --line: #312b3c;
     --line-strong: #463e56;
     --brand: #b291e8;
@@ -85,12 +85,30 @@ body {
   min-height: 100vh;
   font-family: var(--font);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+/* 제목·설명·버튼·라벨은 한글 어절 단위로 줄바꿈 (긴 단어만 예외적으로 끊김) */
+h1, h2, h3, h4, p, li, dt, dd, label, button,
+.btn, .tab-btn, .hub-chip, .chip-btn, .seg-control > label > span,
+.card-title, .panel-desc, .hint, .note-card p, .guide-list li,
+.phrase-item-text, .result-row, .empty-state {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 보조 설명 문단은 500 굵기로 또렷하게 */
+.panel-desc, .hub-desc, .tool-body p, .hub-empty, .hub-trust, .hint,
+.dropzone-hint, .result-note, .empty-state, .footer-brand p, .footer-copy,
+.summary-line {
+  font-weight: 500;
 }
 
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset {
@@ -214,7 +232,7 @@ code {
 .header-inner {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   max-width: 1120px;
   min-height: 66px;
   margin: 0 auto;
@@ -270,7 +288,7 @@ code {
 .brand-text strong {
   font-size: 1.32rem;
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 
 .brand-en {
@@ -292,7 +310,7 @@ code {
 .tabbar-inner {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 0;
 }
 
 .tab-btn {
@@ -300,16 +318,16 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   min-height: 44px;
-  padding: 0 9px;
+  padding: 0 6px;
   border: 0;
   border-radius: 10px;
   background: transparent;
   color: var(--ink-2);
-  font-size: 0.89rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
   white-space: nowrap;
   transition: color 0.15s, background 0.15s;
 }
@@ -378,12 +396,12 @@ body.is-hub .tab-btn[aria-selected="true"] svg {
   align-items: center;
   gap: 4px;
   min-height: 40px;
-  padding: 0 8px;
+  padding: 0 7px;
   border: 0;
   border-radius: 10px;
   background: transparent;
   color: var(--ink-2);
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -417,10 +435,10 @@ body.is-hub .tab-btn[aria-selected="true"] svg {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  padding: 0 8px;
+  padding: 0 7px;
   border-radius: 10px;
   color: var(--ink-2);
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -446,7 +464,7 @@ body.is-hub .tab-btn[aria-selected="true"] svg {
   }
   .tab-btn {
     padding: 0 9px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
   }
   .hub-btn span {
     display: none;
@@ -502,9 +520,9 @@ body.is-hub .site-main {
 
 .panel-head h2 {
   font-size: clamp(1.5rem, 2.9vw, 1.95rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
 }
 
 .panel-desc {
@@ -528,16 +546,16 @@ body.is-hub .site-main {
 .hub-eyebrow {
   margin-bottom: 6px;
   color: var(--brand);
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-size: 0.88rem;
+  font-weight: 700;
   letter-spacing: 0.01em;
 }
 
 .hub-hero h1 {
   font-size: clamp(2rem, 4.2vw, 2.9rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.24;
   color: var(--ink);
 }
 
@@ -571,8 +589,9 @@ body.is-hub .site-main {
   gap: 8px;
   margin-bottom: 14px;
   font-size: 1.02rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
   color: var(--ink);
 }
 
@@ -608,9 +627,9 @@ body.is-hub .site-main {
   border-radius: 12px;
   background: var(--surface);
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   transition: border-color 0.15s, background 0.15s, transform 0.08s;
 }
 
@@ -647,7 +666,7 @@ body.is-hub .site-main {
 
 .hub-empty {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   line-height: 1.55;
   padding: 4px 0 2px;
 }
@@ -655,8 +674,9 @@ body.is-hub .site-main {
 .hub-all-title {
   margin: 0 0 14px 2px;
   font-size: 1.32rem;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
   color: var(--ink);
 }
 
@@ -726,16 +746,16 @@ body.is-hub .site-main {
 
 .tool-body h3 {
   font-size: 1.06rem;
-  font-weight: 800;
-  letter-spacing: -0.028em;
-  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.45;
   color: var(--ink);
 }
 
 .tool-body p {
   margin-top: 4px;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   line-height: 1.5;
 }
 
@@ -791,7 +811,7 @@ body.is-hub .site-main {
   gap: 6px 10px;
   margin: 28px 0 4px;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   font-weight: 600;
 }
 
@@ -804,7 +824,7 @@ body.is-hub .site-main {
   border-radius: 50%;
   background: var(--ok);
   color: #fff;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 800;
   line-height: 1;
 }
@@ -863,9 +883,9 @@ body.is-hub .site-main {
 
 .card-title {
   font-size: 1.06rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.45;
   margin-bottom: 10px;
   color: var(--ink);
 }
@@ -894,19 +914,19 @@ body.is-hub .site-main {
 .note-card p,
 .guide-box p {
   color: var(--ink-2);
-  font-size: 0.94rem;
+  font-size: 1rem;
 }
 
 .hint {
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   line-height: 1.55;
   margin: 8px 0;
 }
 
 .hint-inline {
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   font-weight: 500;
 }
 
@@ -923,7 +943,7 @@ body.is-hub .site-main {
   border: 1px solid transparent;
   font-weight: 700;
   font-size: 0.95rem;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
   transition: transform 0.08s, background 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
   white-space: nowrap;
 }
@@ -970,14 +990,14 @@ body.is-hub .site-main {
 .btn-small {
   min-height: 42px;
   padding: 0 14px;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   border-radius: 12px;
 }
 
 .btn-mini {
   min-height: 38px;
   padding: 0 12px;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   border-radius: 10px;
   border-color: var(--line);
   background: var(--surface-2);
@@ -1002,6 +1022,13 @@ body.is-hub .site-main {
 }
 
 /* ---------- 입력 요소 ---------- */
+
+/* 플레이스홀더도 새 muted 톤으로 또렷하게 (기본 회색은 크림 배경에서 흐림) */
+.text-area::placeholder,
+.input::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
 
 .text-area,
 .input,
@@ -1031,7 +1058,7 @@ body.is-hub .site-main {
   appearance: none;
   -webkit-appearance: none;
   padding-right: 38px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2380786f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d554d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 18px;
@@ -1050,7 +1077,7 @@ body.is-hub .site-main {
 .input-amount {
   font-size: 1.25rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   text-align: right;
   padding-right: 46px;
@@ -1187,7 +1214,7 @@ body.is-hub .site-main {
 
 .seg-control > label > span code {
   margin-left: 4px;
-  font-size: 0.76em;
+  font-size: 0.86em;
   background: transparent;
   border: 0;
   padding: 0;
@@ -1259,7 +1286,7 @@ body.is-hub .site-main {
 
 .radio-cards small {
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: 0.86rem;
   line-height: 1.35;
 }
 
@@ -1300,7 +1327,7 @@ input[type="range"] {
   border: 1.5px solid var(--line-strong);
   border-radius: 999px;
   cursor: pointer;
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -1355,7 +1382,7 @@ input[type="color"] {
 .callout {
   border-radius: var(--radius-sm);
   padding: 12px 16px;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   line-height: 1.6;
   margin-top: 12px;
   border: 1px solid transparent;
@@ -1396,7 +1423,7 @@ input[type="color"] {
 }
 
 .save-indicator {
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--ok);
   background: var(--ok-soft);
@@ -1423,7 +1450,7 @@ input[type="color"] {
 }
 
 .stat-label {
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--muted);
   line-height: 1.35;
@@ -1432,13 +1459,13 @@ input[type="color"] {
 .stat strong {
   font-size: 1.32rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
 }
 
 .stat-sub {
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   color: var(--muted);
   line-height: 1.4;
 }
@@ -1457,7 +1484,7 @@ input[type="color"] {
 .stat-main .stat-sub,
 .stat-main .stat-label {
   color: var(--brand-ink);
-  opacity: 0.85;
+  opacity: 0.95;
 }
 
 .limit-list {
@@ -1482,7 +1509,7 @@ input[type="color"] {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
 }
 
 .limit-name {
@@ -1527,7 +1554,7 @@ input[type="color"] {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 2px 10px;
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
@@ -1589,13 +1616,13 @@ input[type="color"] {
 .converted-preview:empty::before {
   content: "글자수 탭에 글을 입력하면 변환 결과가 여기에 나와요.";
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.92rem;
 }
 
 /* ---------- 2. 보관함 ---------- */
 
 .summary-line {
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   color: var(--muted);
   margin: 6px 0;
 }
@@ -1615,12 +1642,12 @@ input[type="color"] {
   border-radius: 999px;
   background: var(--brand-soft);
   color: var(--brand-ink);
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   font-weight: 700;
 }
 
 .status-line {
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   font-weight: 700;
   margin: 4px 0 0;
   min-height: 1.4em;
@@ -1662,7 +1689,7 @@ input[type="color"] {
   background: var(--brand-soft);
   border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
   color: var(--brand-ink);
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   font-weight: 800;
   vertical-align: middle;
   font-variant-numeric: tabular-nums;
@@ -1702,7 +1729,7 @@ input[type="color"] {
 
 .preset-item-meta {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1740,7 +1767,7 @@ input[type="color"] {
   border-radius: 999px;
   background: var(--brand-soft);
   color: var(--brand-ink);
-  font-size: 0.74rem;
+  font-size: 0.85rem;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -1751,13 +1778,13 @@ input[type="color"] {
 }
 
 .phrase-item-label {
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--muted);
 }
 
 .phrase-item-text {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--ink);
   white-space: pre-wrap;
@@ -1776,7 +1803,7 @@ input[type="color"] {
 
 .empty-state {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   padding: 14px 4px 4px;
   line-height: 1.55;
 }
@@ -1820,7 +1847,7 @@ input[type="color"] {
 
 .dropzone-hint {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
 }
 
 .dropzone-info {
@@ -1881,7 +1908,7 @@ input[type="color"] {
   border-radius: 999px;
   background: rgba(36, 22, 52, 0.84);
   color: #fff;
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -1934,13 +1961,13 @@ input[type="color"] {
 }
 
 .img-dims {
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
 .img-sizes {
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
   display: flex;
@@ -1954,7 +1981,7 @@ input[type="color"] {
   align-items: center;
   padding: 1px 7px;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   font-weight: 800;
 }
 
@@ -1986,7 +2013,7 @@ input[type="color"] {
   background: var(--surface-2);
   color: var(--ink-2);
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
 }
 
 .chip-btn:hover {
@@ -2011,7 +2038,7 @@ input[type="color"] {
   gap: 12px;
   padding: 8px 0;
   border-bottom: 1px dashed var(--line);
-  font-size: 0.94rem;
+  font-size: 0.98rem;
 }
 
 .result-row span {
@@ -2043,7 +2070,7 @@ input[type="color"] {
 }
 
 .result-net span {
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   font-weight: 700;
   opacity: 0.92;
 }
@@ -2051,7 +2078,7 @@ input[type="color"] {
 .result-net strong {
   font-size: 1.75rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
 }
@@ -2063,7 +2090,7 @@ input[type="color"] {
 
 .result-note {
   margin-top: 10px;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--muted);
   line-height: 1.55;
 }
@@ -2071,7 +2098,7 @@ input[type="color"] {
 .result-empty {
   padding: 22px 4px;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   text-align: center;
 }
 
@@ -2146,13 +2173,13 @@ input[type="color"] {
 .settle-title small {
   font-weight: 600;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   font-variant-numeric: tabular-nums;
 }
 
 .settle-sub {
   margin-top: 2px;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -2170,7 +2197,7 @@ input[type="color"] {
 
 .settle-amounts small {
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.85rem;
 }
 
 .settle-item .btn-mini {
@@ -2182,7 +2209,7 @@ input[type="color"] {
   display: inline-flex;
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -2208,10 +2235,10 @@ input[type="color"] {
 
 .total-card span {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--brand-ink);
-  opacity: 0.85;
+  opacity: 0.95;
 }
 
 .total-card strong {
@@ -2220,7 +2247,7 @@ input[type="color"] {
   font-weight: 800;
   color: var(--brand-ink);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   overflow-wrap: anywhere;
 }
 
@@ -2244,8 +2271,13 @@ input[type="color"] {
   border-radius: 999px;
   background: var(--warn-soft);
   color: var(--warn);
-  font-size: 0.74rem;
+  font-size: 0.85rem;
   font-weight: 800;
+}
+
+.guide-box .card-title {
+  /* 오른쪽 ‘준비 중’ 배지와 제목 글자가 겹치지 않게 자리 확보 */
+  padding-right: 76px;
 }
 
 .guide-list {
@@ -2294,7 +2326,7 @@ input[type="color"] {
 .vat-field > span {
   display: block;
   margin-bottom: 6px;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--ink-2);
 }
@@ -2359,7 +2391,7 @@ input[type="color"] {
   align-items: center;
   gap: 6px 8px;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 
@@ -2369,7 +2401,7 @@ input[type="color"] {
   background: var(--surface);
   border: 1px solid var(--line-strong);
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 700;
 }
 
@@ -2382,7 +2414,7 @@ input[type="color"] {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   padding: 4px 0;
   border-bottom: 1px dashed var(--line);
 }
@@ -2413,7 +2445,7 @@ input[type="color"] {
   font-weight: 800;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .compare-verdict {
@@ -2423,7 +2455,7 @@ input[type="color"] {
   background: var(--brand-soft);
   color: var(--brand-ink);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
@@ -2480,13 +2512,13 @@ input[type="color"] {
 
 .footer-brand strong {
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .footer-brand p {
   margin-top: 2px;
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   max-width: 560px;
 }
 
@@ -2500,7 +2532,7 @@ input[type="color"] {
 
 .footer-copy {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.88rem;
 }
 
 .toast {
@@ -2538,9 +2570,9 @@ input[type="color"] {
 
 .doc-page h1 {
   font-size: clamp(1.6rem, 4vw, 2.15rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
   margin-bottom: 8px;
 }
 
@@ -2561,21 +2593,23 @@ input[type="color"] {
 
 .doc-card h2 {
   font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
   margin-bottom: 10px;
 }
 
 .doc-card h3 {
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
+  line-height: 1.4;
   margin: 16px 0 6px;
 }
 
 .doc-card p,
 .doc-card li {
   color: var(--ink-2);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.75;
 }
 
@@ -2627,7 +2661,7 @@ input[type="color"] {
   border-radius: 50%;
   background: var(--brand-soft);
   color: var(--brand-ink);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -2653,12 +2687,12 @@ input[type="color"] {
 .doc-table th {
   background: var(--surface-2);
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .doc-meta {
   color: var(--muted);
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   margin-top: 6px;
 }
 
@@ -2708,7 +2742,7 @@ input[type="color"] {
 
 .tool-card span {
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   line-height: 1.55;
 }
 
@@ -2738,19 +2772,19 @@ input[type="color"] {
   }
 
   .brand-en {
-    font-size: 0.84rem;
+    font-size: 0.88rem;
   }
 
   .hub-btn {
     min-height: 48px;
     padding: 0 8px;
-    font-size: 0.8rem;
+    font-size: 0.88rem;
   }
 
   .header-links a {
     min-height: 48px;
     padding: 0 7px;
-    font-size: 0.8rem;
+    font-size: 0.88rem;
   }
 
   /* 도구 탭 → 화면 하단 고정 3×2 메뉴 (상단 가로 스크롤 제거) */
@@ -2783,9 +2817,9 @@ input[type="color"] {
     min-height: 50px;
     padding: 4px 2px;
     border-radius: 12px;
-    font-size: 0.72rem;
+    font-size: 0.86rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     line-height: 1.2;
     white-space: nowrap;
   }
@@ -2846,7 +2880,7 @@ input[type="color"] {
   }
 
   .hub-desc {
-    font-size: 0.94rem;
+    font-size: 1rem;
   }
 
   .hub-row {
@@ -2897,7 +2931,7 @@ input[type="color"] {
 
   .hub-trust {
     margin: 20px 0 2px;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
   }
 
   .btn-small,
