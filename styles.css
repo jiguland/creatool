@@ -2742,13 +2742,13 @@ input[type="color"] {
   }
 
   .hub-btn {
-    min-height: 44px;
+    min-height: 48px;
     padding: 0 8px;
     font-size: 0.8rem;
   }
 
   .header-links a {
-    min-height: 44px;
+    min-height: 48px;
     padding: 0 7px;
     font-size: 0.8rem;
   }
@@ -2891,8 +2891,8 @@ input[type="color"] {
 
   .star-btn,
   .tool-go {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
   }
 
   .hub-trust {
