@@ -9,8 +9,8 @@
 
 | 파일 | 역할 |
 |---|---|
-| `index.html` | 앱 본체. 6개 도구 탭(시맨틱 HTML · 탭/패널 ARIA) + 메타/OG/JSON-LD + `<!-- [광고 자리] -->` 주석 3곳 |
-| `styles.css` | 모바일 퍼스트 디자인. 상단 고정 가로 스크롤 탭, 큰 탭 영역(48px), 라이트 기본 + `prefers-color-scheme: dark` 자동 다크 모드 |
+| `index.html` | 앱 본체. 첫 방문 도구 모음(허브: 즐겨찾는·최근 사용한 도구 + 모든 도구 카드 6장) + 6개 도구 탭(시맨틱 HTML · 탭/패널 ARIA) + 메타/OG/JSON-LD + `<!-- [광고 자리] -->` 주석 3곳 |
+| `styles.css` | B안 Creator Studio 디자인(크림 `#F7F4EF` + 포인트 보라 `#6D43A9`). 데스크톱은 헤더 가운데 6개 탭 + 2열 도구 카드 그리드, 모바일(≤900px)은 1열 + 하단 고정 3×2 도구 메뉴(가로 스크롤 없음, 터치 타깃 48px), 라이트 기본 + `prefers-color-scheme: dark` 자동 다크 모드 |
 | `app.js` | 6개 탭의 모든 로직 + `localStorage` + **자체 경량 ZIP 생성기**(STORE + CRC32, 외부 라이브러리 없음). 순수 함수는 `module.exports` 로 Node 테스트에서도 실행 |
 | `site.config.js` | **브랜드 이름(`크리툴`/`Creatool`)·도메인·소개·문의 이메일 설정 한 곳** |
 | `about.html` | 서비스 소개(만든 이유, 6개 도구, 원칙, 문의) |
@@ -70,6 +70,8 @@ NODE_PATH=/tmp/jsdom/node_modules node tests/smoke-dom-media.js
 | `creatool.v1.phrases` | 내 대가성 문구 프리셋 | 프리셋의 **삭제** |
 | `creatool.v1.settlements` | 원고료 정산 내역(월별) | 각 항목 **삭제** |
 | `creatool.v1.lastTab` | 마지막으로 보던 탭 | 브라우저 사이트 데이터 삭제 |
+| `creatool.v1.favorites` | 도구 모음에서 별로 고정한 즐겨찾는 도구 목록 | 별 버튼 다시 누르기 또는 사이트 데이터 삭제 |
+| `creatool.v1.recent` | 최근에 연 도구(최대 4개) | 브라우저 사이트 데이터 삭제 |
 
 초기화하려면 브라우저 개발자도구 콘솔에서 `localStorage.clear()` 또는 사이트 데이터 삭제.
 이름을 바꿀 때는 키의 `creatool.` 접두사를 그대로 두면 기존 저장 데이터가 유지됩니다.

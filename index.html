@@ -8,9 +8,9 @@
   <meta name="keywords" content="글자수 세기, 이모지 글자수, 인스타 줄바꿈, 해시태그 정리, 대가성 문구, 공정위 표시, 인스타 캐러셀 분할, 파노라마 분할, 이미지 압축, WebP 변환, EXIF 제거, 원고료 계산, 3.3% 계산기, 8.8% 기타소득, 부가세 계산기, 견적 계산, 크리툴, Creatool">
   <meta name="robots" content="index,follow">
   <meta name="author" content="크리툴 Creatool">
-  <meta name="theme-color" content="#2f5bff">
+  <meta name="theme-color" content="#6D43A9">
   <link rel="canonical" href="https://jiguland.github.io/creatool/" data-path="/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f5bff'/%3E%3Cpath d='M32 12v40M16 22l32 20M48 22L16 42' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236D43A9'/%3E%3Cpath d='M32 12v40M16 22l32 20M48 22L16 42' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="og-image.png">
 
   <!-- Open Graph / 트위터 카드 -->
@@ -52,51 +52,135 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="크리툴 홈">
+      <a class="brand" href="#home" data-home aria-label="크리툴 도구 모음">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4.9 8l14.2 8M19.1 8 4.9 16"/></svg>
         </span>
         <span class="brand-text"><strong data-brand>크리툴</strong><span class="brand-en" data-brand-en>Creatool</span></span>
       </a>
-      <nav class="header-links" aria-label="사이트 안내">
-        <a href="about.html">소개</a>
-        <a href="privacy.html">개인정보</a>
+
+      <nav class="tabbar" role="tablist" aria-label="크리툴 도구 선택">
+        <div class="tabbar-inner">
+          <button type="button" class="tab-btn" role="tab" id="tab-counter" aria-controls="panel-counter" aria-selected="true" data-tab="counter">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><span>글자수·SNS</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false" tabindex="-1" data-tab="vault">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h15M4 15h15"/></svg><span>해시태그·문구</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-carousel" aria-controls="panel-carousel" aria-selected="false" tabindex="-1" data-tab="carousel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2.5"/><path d="M4 15.5V6a2 2 0 0 1 2-2h9.5"/></svg><span>캐러셀 분할</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-compress" aria-controls="panel-compress" aria-selected="false" tabindex="-1" data-tab="compress">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></svg><span>이미지 압축</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="false" tabindex="-1" data-tab="tax">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5 12 16l3.5-7.5M8 11.5h8M8 14.5h8"/></svg><span>원고료 세금</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-vat" aria-controls="panel-vat" aria-selected="false" tabindex="-1" data-tab="vat">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8.2h6M9 12h6M9 15.8h3.5"/></svg><span>부가세·견적</span>
+          </button>
+        </div>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" class="hub-btn" id="hub-btn" aria-label="모든 도구 보기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>도구 모음</span>
+        </button>
+        <nav class="header-links" aria-label="사이트 안내">
+          <a href="about.html">소개</a>
+          <a href="privacy.html">개인정보</a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <nav class="tabbar" role="tablist" aria-label="크리툴 도구 선택">
-    <div class="tabbar-inner">
-      <button type="button" class="tab-btn" role="tab" id="tab-counter" aria-controls="panel-counter" aria-selected="true" data-tab="counter">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><span>글자수·SNS</span>
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false" tabindex="-1" data-tab="vault">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h15M4 15h15"/></svg><span>해시태그·문구</span>
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tab-carousel" aria-controls="panel-carousel" aria-selected="false" tabindex="-1" data-tab="carousel">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2.5"/><path d="M4 15.5V6a2 2 0 0 1 2-2h9.5"/></svg><span>캐러셀 분할</span>
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tab-compress" aria-controls="panel-compress" aria-selected="false" tabindex="-1" data-tab="compress">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></svg><span>이미지 압축</span>
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="false" tabindex="-1" data-tab="tax">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5 12 16l3.5-7.5M8 11.5h8M8 14.5h8"/></svg><span>원고료 세금</span>
-      </button>
-      <button type="button" class="tab-btn" role="tab" id="tab-vat" aria-controls="panel-vat" aria-selected="false" tabindex="-1" data-tab="vat">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8.2h6M9 12h6M9 15.8h3.5"/></svg><span>부가세·견적</span>
-      </button>
-    </div>
-  </nav>
-
   <main id="main" class="site-main">
-    <section class="intro">
-      <h1>블로거·인스타·프리랜서의 <em>올인원 작업대</em></h1>
-      <p class="intro-desc">글자수 세기부터 해시태그 정리, 캐러셀 분할, 이미지 압축, 원고료·부가세 계산까지 — 로그인 없이 무료, 내 파일은 어디에도 올라가지 않아요.</p>
-      <ul class="trust-chips" aria-label="크리툴 특징">
-        <li>🔒 서버 전송 0바이트 · 브라우저 안에서만 처리</li>
-        <li>⚡ 설치·회원가입 없음</li>
-        <li>💾 초안·프리셋 자동 저장</li>
-      </ul>
+    <!-- ============================================================ -->
+    <!-- 도구 모음 (홈) — 첫 방문 시 먼저 보이는 B안 스튜디오 허브 -->
+    <!-- ============================================================ -->
+    <section class="hub" id="hub" aria-labelledby="hub-title" hidden>
+      <div class="hub-hero">
+        <p class="hub-eyebrow">크리툴 · 창작 스튜디오</p>
+        <h1 id="hub-title">나의 작업 도구</h1>
+        <p class="hub-desc">창작에 필요한 도구를 한곳에서. 로그인 없이 무료로, 글과 파일은 브라우저 안에서만 처리해요.</p>
+      </div>
+
+      <div class="hub-row">
+        <section class="hub-panel" aria-labelledby="hub-fav-title">
+          <h2 class="hub-panel-title" id="hub-fav-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>즐겨찾는 도구
+          </h2>
+          <div class="hub-chips" id="hub-fav-chips"></div>
+          <p class="hub-empty" id="hub-fav-empty" hidden>별을 눌러 자주 쓰는 도구를 고정해 보세요.</p>
+        </section>
+        <section class="hub-panel" aria-labelledby="hub-recent-title">
+          <h2 class="hub-panel-title" id="hub-recent-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>최근 사용한 도구
+          </h2>
+          <div class="hub-chips" id="hub-recent-chips"></div>
+          <p class="hub-empty" id="hub-recent-empty">아직 사용 기록이 없어요. 아래 모든 도구에서 시작해 보세요.</p>
+        </section>
+      </div>
+
+      <h2 class="hub-all-title">모든 도구</h2>
+      <div class="tool-grid">
+        <article class="tool-card" data-tool-card="counter">
+          <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5h14M12 5.5v13M8.5 18.5h7"/></svg></span>
+          <div class="tool-body">
+            <h3>글자수·SNS</h3>
+            <p>글자수, 공백 포함·제외, SNS 글자수를 한번에 확인해요.</p>
+          </div>
+          <button type="button" class="star-btn" data-fav="counter" aria-pressed="false" aria-label="글자수·SNS 즐겨찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+          <button type="button" class="tool-go" data-open-tab="counter" aria-label="글자수·SNS 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+        <article class="tool-card" data-tool-card="vault">
+          <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h15M4 15h15"/></svg></span>
+          <div class="tool-body">
+            <h3>해시태그·문구</h3>
+            <p>해시태그 정리와 대가성 문구를 한번에 챙겨요.</p>
+          </div>
+          <button type="button" class="star-btn" data-fav="vault" aria-pressed="false" aria-label="해시태그·문구 즐겨찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+          <button type="button" class="tool-go" data-open-tab="vault" aria-label="해시태그·문구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+        <article class="tool-card" data-tool-card="carousel">
+          <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="13" height="13" rx="2.5"/><path d="M4 15.5V6a2 2 0 0 1 2-2h9.5"/></svg></span>
+          <div class="tool-body">
+            <h3>캐러셀 분할</h3>
+            <p>긴 이미지를 인스타 캐러셀용 여러 장으로 나눠요.</p>
+          </div>
+          <button type="button" class="star-btn" data-fav="carousel" aria-pressed="false" aria-label="캐러셀 분할 즐겨찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+          <button type="button" class="tool-go" data-open-tab="carousel" aria-label="캐러셀 분할 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+        <article class="tool-card" data-tool-card="compress">
+          <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></svg></span>
+          <div class="tool-body">
+            <h3>이미지 압축</h3>
+            <p>이미지 형식 변환과 용량 줄이기를 간편하게 처리해요.</p>
+          </div>
+          <button type="button" class="star-btn" data-fav="compress" aria-pressed="false" aria-label="이미지 압축 즐겨찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+          <button type="button" class="tool-go" data-open-tab="compress" aria-label="이미지 압축 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+        <article class="tool-card" data-tool-card="tax">
+          <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/></svg></span>
+          <div class="tool-body">
+            <h3>원고료 세금</h3>
+            <p>콘텐츠 수익 정산과 원천징수 금액을 간단히 계산해요.</p>
+          </div>
+          <button type="button" class="star-btn" data-fav="tax" aria-pressed="false" aria-label="원고료 세금 즐겨찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+          <button type="button" class="tool-go" data-open-tab="tax" aria-label="원고료 세금 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+        <article class="tool-card" data-tool-card="vat">
+          <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8.2h6M9 12h6M9 15.8h3.5"/></svg></span>
+          <div class="tool-body">
+            <h3>부가세·견적</h3>
+            <p>부가세 계산과 간단한 견적 금액을 빠르게 확인해요.</p>
+          </div>
+          <button type="button" class="star-btn" data-fav="vat" aria-pressed="false" aria-label="부가세·견적 즐겨찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>
+          <button type="button" class="tool-go" data-open-tab="vat" aria-label="부가세·견적 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </article>
+      </div>
+
+      <p class="hub-trust"><span class="hub-check" aria-hidden="true">✓</span>글과 파일은 브라우저에서만 처리해요<span class="hub-sep" aria-hidden="true">|</span>로그인 없이 무료</p>
     </section>
 
     <!-- [광고 자리 1 · 상단] AdSense 승인 후 이 주석 자리에 광고 단위 <ins class="adsbygoogle"> 를 넣으세요. (지금은 광고 코드 없음) -->

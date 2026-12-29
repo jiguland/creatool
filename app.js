@@ -48,8 +48,13 @@
     tagGroups: 'creatool.v1.tagGroups',
     phrases: 'creatool.v1.phrases',
     settlements: 'creatool.v1.settlements',
-    lastTab: 'creatool.v1.lastTab'
+    lastTab: 'creatool.v1.lastTab',
+    favorites: 'creatool.v1.favorites',
+    recent: 'creatool.v1.recent'
   });
+
+  /* 도구 모음(허브) 기본 즐겨찾기 — 첫 방문에도 비어 보이지 않게 */
+  var DEFAULT_FAVORITES = Object.freeze(['counter', 'compress', 'tax']);
 
   var INSTA_FILLERS = Object.freeze({ braille: '\u2800', hangul: '\u3164' });
 
@@ -1133,7 +1138,7 @@
     });
   }
 
-  /* ---------- 탭 전환 ---------- */
+  /* ---------- 탭 전환 · 도구 모음(허브) ---------- */
 
   var _tabHandlers = null;
 
@@ -1142,6 +1147,126 @@
     if (!tablist) return;
     var tabs = $$('[role="tab"]', tablist);
     if (!tabs.length) return;
+    var tabIds = tabs.map(function (t) { return t.getAttribute('data-tab'); });
+    var hub = document.getElementById('hub');
+    var hubBtn = document.getElementById('hub-btn');
+    var favChips = document.getElementById('hub-fav-chips');
+    var favEmpty = document.getElementById('hub-fav-empty');
+    var recentChips = document.getElementById('hub-recent-chips');
+    var recentEmpty = document.getElementById('hub-recent-empty');
+    var brandHome = document.querySelector('[data-home]');
+    var initialized = false;
+    var favorites = loadFavorites();
+    var recent = loadRecent();
+
+    function validId(id) { return tabIds.indexOf(id) !== -1; }
+
+    function loadFavorites() {
+      try {
+        var raw = root.localStorage.getItem(STORAGE_KEYS.favorites);
+        if (raw) {
+          var arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr.filter(validId);
+        }
+      } catch (e) {}
+      return DEFAULT_FAVORITES.slice();
+    }
+
+    function loadRecent() {
+      try {
+        var raw = root.localStorage.getItem(STORAGE_KEYS.recent);
+        if (raw) {
+          var arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr.filter(validId).slice(0, 4);
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveFavorites() {
+      try { root.localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(favorites)); } catch (e) {}
+    }
+
+    function saveRecent() {
+      try { root.localStorage.setItem(STORAGE_KEYS.recent, JSON.stringify(recent)); } catch (e) {}
+    }
+
+    function tabButton(id) {
+      for (var i = 0; i < tabs.length; i++) if (tabs[i].getAttribute('data-tab') === id) return tabs[i];
+      return null;
+    }
+
+    function buildChip(id) {
+      var tab = tabButton(id);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hub-chip';
+      btn.setAttribute('data-open-tab', id);
+      var icon = tab ? tab.querySelector('svg') : null;
+      if (icon) {
+        var ic = document.createElement('span');
+        ic.className = 'hub-chip-icon';
+        ic.setAttribute('aria-hidden', 'true');
+        ic.appendChild(icon.cloneNode(true));
+        btn.appendChild(ic);
+      }
+      var label = document.createElement('span');
+      label.className = 'hub-chip-label';
+      var textSpan = tab ? tab.querySelector('span') : null;
+      label.textContent = textSpan ? textSpan.textContent : id;
+      btn.appendChild(label);
+      return btn;
+    }
+
+    function renderChipList(container, emptyEl, list) {
+      if (!container) return;
+      container.innerHTML = '';
+      list.forEach(function (id) { container.appendChild(buildChip(id)); });
+      if (emptyEl) emptyEl.hidden = list.length > 0;
+      container.hidden = list.length === 0;
+    }
+
+    function renderHub() {
+      renderChipList(favChips, favEmpty, favorites);
+      renderChipList(recentChips, recentEmpty, recent);
+      $$('.star-btn[data-fav]', hub || document).forEach(function (btn) {
+        var on = favorites.indexOf(btn.getAttribute('data-fav')) !== -1;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.classList.toggle('is-on', on);
+      });
+      $$('.tool-card[data-tool-card]', hub || document).forEach(function (card) {
+        card.classList.toggle('is-fav', favorites.indexOf(card.getAttribute('data-tool-card')) !== -1);
+      });
+    }
+
+    function recordRecent(id) {
+      if (!validId(id)) return;
+      recent = [id].concat(recent.filter(function (x) { return x !== id; })).slice(0, 4);
+      saveRecent();
+    }
+
+    function isHubOpen() { return !!(hub && !hub.hidden); }
+
+    function closeHub() {
+      if (!hub) return;
+      hub.hidden = true;
+      document.body.classList.remove('is-hub');
+      if (hubBtn) hubBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function openHub(resetScroll) {
+      if (!hub) return;
+      hub.hidden = false;
+      document.body.classList.add('is-hub');
+      if (hubBtn) hubBtn.setAttribute('aria-expanded', 'true');
+      renderHub();
+      try {
+        if (root.location && root.location.hash !== '#home') history.replaceState(null, '', '#home');
+      } catch (e) {}
+      if (resetScroll !== false) {
+        try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {}
+      }
+    }
 
     function activate(id, focus) {
       var found = false;
@@ -1160,8 +1285,13 @@
         }
       });
       if (!found) return;
+      closeHub();
       try { root.localStorage.setItem(STORAGE_KEYS.lastTab, id); } catch (e) {}
       try { history.replaceState(null, '', '#' + id); } catch (e) {}
+      if (initialized) {
+        recordRecent(id);
+        renderHub();
+      }
     }
 
     tabs.forEach(function (t, i) {
@@ -1179,16 +1309,58 @@
       });
     });
 
+    /* 도구 모음(허브): 도구 카드·칩으로 열기, 별로 즐겨찾기 토글 */
+    if (hub) {
+      hub.addEventListener('click', function (e) {
+        var target = e.target;
+        if (!target || !target.closest) return;
+        var star = target.closest('[data-fav]');
+        if (star) {
+          e.preventDefault();
+          var fid = star.getAttribute('data-fav');
+          var idx = favorites.indexOf(fid);
+          if (idx === -1) favorites.push(fid); else favorites.splice(idx, 1);
+          saveFavorites();
+          renderHub();
+          return;
+        }
+        var opener = target.closest('[data-open-tab]') || target.closest('[data-tool-card]');
+        if (opener) {
+          e.preventDefault();
+          var openId = opener.getAttribute('data-open-tab') || opener.getAttribute('data-tool-card');
+          if (validId(openId)) {
+            activate(openId);
+            try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (err) {}
+          }
+        }
+      });
+    }
+
+    if (hubBtn) {
+      hubBtn.addEventListener('click', function () { openHub(true); });
+    }
+
+    if (brandHome) {
+      brandHome.addEventListener('click', function (e) {
+        e.preventDefault();
+        openHub(true);
+      });
+    }
+
     var hash = String(root.location && root.location.hash || '').replace('#', '');
-    var hasHash = tabs.some(function (t) { return t.getAttribute('data-tab') === hash; });
+    var hasHash = validId(hash);
     var saved = null;
     try { saved = root.localStorage.getItem(STORAGE_KEYS.lastTab); } catch (e) {}
-    var savedOk = tabs.some(function (t) { return t.getAttribute('data-tab') === saved; });
+    var savedOk = validId(saved);
+    var homeByDefault = hub && (hash === 'home' || (!hasHash && !savedOk));
     activate(hasHash ? hash : (savedOk ? saved : 'counter'));
+    initialized = true;
+    if (homeByDefault) openHub(false);
 
     root.addEventListener('hashchange', function () {
       var h = String(root.location.hash || '').replace('#', '');
-      if (tabs.some(function (t) { return t.getAttribute('data-tab') === h; })) activate(h);
+      if (h === 'home') openHub(true);
+      else if (validId(h)) activate(h);
     });
   }
 
