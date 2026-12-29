@@ -1633,6 +1633,8 @@ input[type="color"] {
   gap: 6px;
   margin: 10px 0;
   min-height: 34px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hashtag-chip {
@@ -1644,6 +1646,12 @@ input[type="color"] {
   color: var(--brand-ink);
   font-size: 0.92rem;
   font-weight: 700;
+  /* 아주 긴 해시태그 한 덩어리도 카드 밖으로 밀지 않도록 줄바꿈 허용 */
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .status-line {
@@ -1698,7 +1706,10 @@ input[type="color"] {
 .preset-list,
 .phrase-list {
   display: grid;
+  /* 트랙이 내용의 최대 너비로 늘어나 가로 스크롤을 만들지 않게 0 최소값 고정 */
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
+  min-width: 0;
 }
 
 .phrase-list {
@@ -1714,6 +1725,8 @@ input[type="color"] {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface-2);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .preset-item-main {
@@ -1725,12 +1738,14 @@ input[type="color"] {
   display: block;
   font-weight: 700;
   font-size: 0.93rem;
+  overflow-wrap: anywhere;
 }
 
 .preset-item-meta {
   display: block;
   font-size: 0.86rem;
   color: var(--muted);
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1751,6 +1766,8 @@ input[type="color"] {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface-2);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .phrase-item-head {
@@ -1758,6 +1775,7 @@ input[type="color"] {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 8px;
+  min-width: 0;
 }
 
 .phrase-badge {
@@ -1781,6 +1799,8 @@ input[type="color"] {
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .phrase-item-text {
@@ -1788,17 +1808,24 @@ input[type="color"] {
   line-height: 1.65;
   color: var(--ink);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .phrase-item-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .phrase-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-top: 10px;
+}
+
+.phrase-form > * {
+  min-width: 0;
 }
 
 .empty-state {
