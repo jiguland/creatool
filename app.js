@@ -7,7 +7,7 @@
  *   0. 설정·상수·공통 유틸
  *   1. 글자수 세기 (Intl.Segmenter · EUC-KR · UTF-8 · 인스타 줄바꿈)
  *   2. 해시태그 정리
- *   3. 원고료 세금 (사업소득 3.3% / 기타소득 8.8% / 과세최저한 / 역산)
+ *   3. 원고료 세금 (사업소득 2.2%·3.3% / 기타소득 8.8% / 과세최저한 / 역산)
  *   4. 부가세 · 견적 (일반 vs 간이 비교)
  *   5. 경량 ZIP 생성기 (STORE + CRC32, 외부 라이브러리 없음)
  *   6. 화면(DOM) 바인딩
@@ -466,13 +466,29 @@
   }
 
   /* ======================================================================
-   * 3. 원고료 세금 — 사업소득 3.3% / 기타소득 8.8%
+   * 3. 원고료 세금 — 사업소득 2.2% / 3.3% / 기타소득 8.8%
    * ==================================================================== */
 
   var INCOME_TYPES = Object.freeze({
-    business: { id: 'business', label: '사업소득', rateText: '3.3%' },
+    business: { id: 'business', label: '사업소득', rateText: '2.2%' },
     other: { id: 'other', label: '기타소득', rateText: '8.8%' }
   });
+
+  /**
+   * 사업소득(원천징수대상 인적용역) 원천징수세율
+   *  - reduced  : 2027.1.1 이후 지급분부터 일반 인적용역 — 소득세 2% + 지방소득세 0.2% = 2.2%
+   *  - standard : 2026년까지 지급분·예외 직군(의료보건·보험모집·방문판매·음료품 배달 등) — 소득세 3% + 0.3% = 3.3%
+   *  (소득세법 제129조 제1항 제3호, 법률 제22151호 · 부칙 제16조: 일한 날이 아니라 지급한 날 기준)
+   */
+  var BUSINESS_RATES = Object.freeze({
+    reduced: { id: 'reduced', incomePct: 2, rateText: '2.2%', label: '2.2% (2027년 지급분~)' },
+    standard: { id: 'standard', incomePct: 3, rateText: '3.3%', label: '3.3% (2026년 지급분·예외 직군)' }
+  });
+  var DEFAULT_BUSINESS_RATE = 'reduced';
+
+  function businessRateOf(rateId) {
+    return BUSINESS_RATES[rateId] || BUSINESS_RATES[DEFAULT_BUSINESS_RATE];
+  }
 
   var OTHER_INCOME_LIMITS = Object.freeze({
     expenseRate: 0.6,      // 필요경비 60%
@@ -489,16 +505,19 @@
     return Math.floor(n / 10) * 10;
   }
 
-  /** 사업소득 3.3%: 소득세 3% + 지방소득세(소득세의 10%) 0.3% · 각각 10원 미만 절사 */
-  function computeBusinessIncome(grossInput) {
+  /** 사업소득 2.2%(기본, 2027년 지급분~) / 3.3%(표준): 소득세 N% + 지방소득세(소득세의 10%) · 각각 10원 미만 절사 */
+  function computeBusinessIncome(grossInput, rateId) {
+    var rate = businessRateOf(rateId);
     var gross = Math.max(0, Math.floor(Number(grossInput) || 0));
-    // 소득세 = 지급액 × 3%, 10원 미만 절사
-    var incomeTax = Math.floor(gross * 3 / 1000) * 10;
+    // 소득세 = 지급액 × 2%(또는 3%), 10원 미만 절사
+    var incomeTax = Math.floor(gross * rate.incomePct / 1000) * 10;
     // 지방소득세 = 소득세 × 10%, 10원 미만 절사
     var localTax = Math.floor(incomeTax / 100) * 10;
     var totalTax = incomeTax + localTax;
     return {
       type: 'business',
+      rate: rate.id,
+      rateText: rate.rateText,
       gross: gross,
       expense: 0,
       taxable: gross,
@@ -528,6 +547,8 @@
     var totalTax = incomeTax + localTax;
     return {
       type: 'other',
+      rate: '',
+      rateText: '8.8%',
       gross: gross,
       expense: expense,
       taxable: taxable,
@@ -543,28 +564,30 @@
     };
   }
 
-  function computeIncome(type, grossInput) {
-    return type === 'other' ? computeOtherIncome(grossInput) : computeBusinessIncome(grossInput);
+  function computeIncome(type, grossInput, rateId) {
+    return type === 'other' ? computeOtherIncome(grossInput) : computeBusinessIncome(grossInput, rateId);
   }
 
   /**
    * 실수령액 → 세전 지급액 역산 (10원 절사 때문에 정확히 일치하지 않을 수 있어 가장 가까운 값을 찾는다)
    *  - 기타소득: 실수령 12만 5,000원 이하면 과세최저한 구간이라 세전 = 실수령
    */
-  function grossFromNet(type, netInput) {
+  function grossFromNet(type, netInput, rateId) {
     var target = Math.max(0, Math.floor(Number(netInput) || 0));
-    if (target === 0) return computeIncome(type, 0);
+    var rate = businessRateOf(rateId);
+    if (target === 0) return computeIncome(type, 0, rate.id);
     if (type === 'other' && target <= OTHER_INCOME_LIMITS.thresholdGross) {
       return computeOtherIncome(target);
     }
-    var approxRate = type === 'other' ? 0.912 : 0.967;
+    // 실효율: 사업소득 = 1 − (소득세율 × 1.1), 기타소득 = 1 − 8.8%
+    var approxRate = type === 'other' ? 0.912 : (1 - rate.incomePct * 1.1 / 100);
     var estimate = Math.max(0, Math.round(target / approxRate));
     var best = null;
     var bestDiff = Infinity;
     var start = Math.max(0, estimate - 80);
     var end = estimate + 80;
     for (var g = start; g <= end; g++) {
-      var r = computeIncome(type, g);
+      var r = computeIncome(type, g, rate.id);
       var diff = Math.abs(r.net - target);
       // 실수령이 가장 가까운 값 → 같으면 추정값(target/실효율)에 가까운 깔끔한 금액 → 그것도 같으면 작은 금액
       if (diff < bestDiff || (diff === bestDiff && best && Math.abs(g - estimate) < Math.abs(best.gross - estimate))) {
@@ -904,8 +927,11 @@
     return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
 
-  function settlementTypeLabel(type) {
-    return type === 'other' ? '기타소득(8.8%)' : '사업소득(3.3%)';
+  /** 정산 항목의 구분 라벨 — rate 가 없는 예전 사업소득 항목은 3.3%로 저장돼 있던 값이므로 3.3%로 표기한다 */
+  function settlementTypeLabel(item) {
+    var it = item && typeof item === 'object' ? item : { type: item };
+    if (it.type === 'other') return '기타소득(8.8%)';
+    return it.rate === 'reduced' ? '사업소득(2.2%)' : '사업소득(3.3%)';
   }
 
   /** 엑셀에서 한글 깨짐 없이 열리도록 UTF-8 BOM + CRLF */
@@ -916,7 +942,7 @@
     for (var i = 0; i < list.length; i++) {
       var it = list[i];
       lines.push([
-        it.date, it.title || '', settlementTypeLabel(it.type),
+        it.date, it.title || '', settlementTypeLabel(it),
         it.gross, it.incomeTax, it.localTax, it.totalTax, it.net
       ].map(csvEscape).join(','));
     }
@@ -2368,7 +2394,7 @@
   }
 
   /* ======================================================================
-   * 6-5. 탭 5 — 원고료 · 3.3% · 8.8% 계산기 + 정산 리스트
+   * 6-5. 탭 5 — 원고료 세금 · 2.2% · 3.3% · 8.8% 계산기 + 정산 리스트
    * ==================================================================== */
 
   function initTaxTab() {
@@ -2377,6 +2403,7 @@
     var els = {
       amountLabel: document.getElementById('tax-amount-label'),
       modeHint: document.getElementById('tax-mode-hint'),
+      rateBlock: document.getElementById('tax-rate-block'),
       result: document.getElementById('tax-result'),
       title: document.getElementById('tax-title'),
       date: document.getElementById('tax-date'),
@@ -2404,11 +2431,14 @@
       return raw.filter(function (it) {
         return it && typeof it === 'object' && typeof it.id === 'string' && isFinite(Number(it.gross));
       }).map(function (it) {
+        var type = it.type === 'other' ? 'other' : 'business';
         return {
           id: it.id,
           date: String(it.date || ''),
           title: String(it.title || ''),
-          type: it.type === 'other' ? 'other' : 'business',
+          type: type,
+          // 예전에 저장된 사업소득 항목(rate 없음)은 3.3%로 계산된 값이라 standard 로 둔다
+          rate: type === 'other' ? '' : (it.rate === 'reduced' ? 'reduced' : 'standard'),
           gross: Number(it.gross) || 0,
           incomeTax: Number(it.incomeTax) || 0,
           localTax: Number(it.localTax) || 0,
@@ -2424,9 +2454,17 @@
       var r = document.querySelector('input[name="tax-type"]:checked');
       return r && r.value === 'other' ? 'other' : 'business';
     }
+    function getRate() {
+      var r = document.querySelector('input[name="tax-rate"]:checked');
+      return r && r.value === 'standard' ? 'standard' : 'reduced';
+    }
     function getDirection() {
       var r = document.querySelector('input[name="tax-direction"]:checked');
       return r && r.value === 'toGross' ? 'toGross' : 'toNet';
+    }
+
+    function updateRateVisibility() {
+      if (els.rateBlock) els.rateBlock.hidden = getType() === 'other';
     }
 
     function updateLabels() {
@@ -2445,6 +2483,8 @@
 
     function renderTaxResult() {
       var type = getType();
+      var rateId = getRate();
+      var rate = businessRateOf(rateId);
       var direction = getDirection();
       var amount = toAmount(amountInput.value);
       if (amount <= 0) {
@@ -2453,7 +2493,7 @@
         els.add.disabled = true;
         return;
       }
-      var res = direction === 'toNet' ? computeIncome(type, amount) : grossFromNet(type, amount);
+      var res = direction === 'toNet' ? computeIncome(type, amount, rateId) : grossFromNet(type, amount, rateId);
       currentResult = res;
       els.add.disabled = res.gross <= 0;
 
@@ -2468,7 +2508,7 @@
         rows.push(row('필요경비 (60%)', res.expense, '−'));
         rows.push(row('기타소득금액 (과세표준)', res.taxable));
       }
-      rows.push(row(type === 'other' ? '소득세 (20%)' : '소득세 (3%)', res.incomeTax, '−'));
+      rows.push(row(type === 'other' ? '소득세 (20%)' : '소득세 (' + rate.incomePct + '%)', res.incomeTax, '−'));
       rows.push(row('지방소득세 (소득세의 10%)', res.localTax, '−'));
       rows.push(row('원천징수 합계', res.totalTax, '−'));
 
@@ -2484,7 +2524,8 @@
       }
       html += '<p class="result-note">' + (type === 'other'
         ? '기타소득 8.8% = 과세표준(지급액 × 40%) × 20% 소득세 + 그 10% 지방소득세 · 10원 미만 절사'
-        : '사업소득 3.3% = 지급액 × 3% 소득세 + 그 10% 지방소득세 · 10원 미만 절사') + '</p>';
+        : '사업소득 ' + rate.rateText + ' = 지급액 × ' + rate.incomePct + '% 소득세 + 그 10% 지방소득세 · 10원 미만 절사' +
+          (rate.id === 'reduced' ? ' · 2027.1.1 이후 지급분 기준' : ' · 2026년 지급분·예외 직군 기준')) + '</p>';
       els.result.innerHTML = html;
     }
 
@@ -2494,8 +2535,8 @@
       if (amountInput.value !== next) amountInput.value = next;
       renderTaxResult();
     });
-    $$('input[name="tax-type"], input[name="tax-direction"]').forEach(function (r) {
-      r.addEventListener('change', function () { updateLabels(); renderTaxResult(); });
+    $$('input[name="tax-type"], input[name="tax-rate"], input[name="tax-direction"]').forEach(function (r) {
+      r.addEventListener('change', function () { updateRateVisibility(); updateLabels(); renderTaxResult(); });
     });
     $$('.quick-amounts .chip-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -2520,6 +2561,7 @@
         date: date,
         title: title,
         type: res.type,
+        rate: res.type === 'other' ? '' : res.rate,
         gross: res.gross,
         incomeTax: res.incomeTax,
         localTax: res.localTax,
@@ -2545,7 +2587,7 @@
       els.empty.hidden = list.length > 0;
       els.list.innerHTML = list.map(function (it) {
         var id = escapeHtml(it.id);
-        var typeLabel = it.type === 'other' ? '기타 8.8%' : '사업 3.3%';
+        var typeLabel = it.type === 'other' ? '기타 8.8%' : (it.rate === 'reduced' ? '사업 2.2%' : '사업 3.3%');
         return '<li class="settle-item">' +
           '<div class="settle-main"><div class="settle-title">' +
           '<span class="type-chip ' + (it.type === 'other' ? 'other' : 'business') + '">' + typeLabel + '</span>' +
@@ -2587,6 +2629,7 @@
     });
 
     els.date.value = toISODate(new Date());
+    updateRateVisibility();
     updateLabels();
     renderTaxResult();
     renderSettlements();
@@ -2733,6 +2776,9 @@
     PLATFORM_LIMITS: PLATFORM_LIMITS,
     CAROUSEL_RATIOS: CAROUSEL_RATIOS,
     INCOME_TYPES: INCOME_TYPES,
+    BUSINESS_RATES: BUSINESS_RATES,
+    DEFAULT_BUSINESS_RATE: DEFAULT_BUSINESS_RATE,
+    businessRateOf: businessRateOf,
     OTHER_INCOME_LIMITS: OTHER_INCOME_LIMITS,
     VAT_LIMITS: VAT_LIMITS,
     VAT_INDUSTRY_RATES: VAT_INDUSTRY_RATES,
